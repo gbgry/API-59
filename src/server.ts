@@ -1,11 +1,11 @@
 import http from "http";
+import app from "./app";
 
 //node http server
-const server = http.createServer((req, res) => {
-  res.end("hello world");
-});
+const server = http.createServer(app);
 
-const PORT = 9005;
+const PORT = process.env.PORT || 9005
+// const HOST= "127.0.0.1"
 
 // LISTEN
 server.listen(PORT, () => {
