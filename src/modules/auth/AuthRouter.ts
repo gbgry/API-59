@@ -3,8 +3,8 @@ import router from "../../router";
 
 const authRouter = Router();
 
-
-const registerUser = (req: Request, res: Response) => {
+class AuthController {
+ registerUser = (req: Request, res: Response) => {
   res.json({
     data: {
       user: "detail info",
@@ -14,11 +14,11 @@ const registerUser = (req: Request, res: Response) => {
   });
 };
 
-const verifyAccountForRegistration = (req: Request, res: Response) => {};
+ verifyAccountForRegistration = (req: Request, res: Response) => {};
 
-const resendAccountVerificationToken = (req: Request, res: Response) => {};
+ resendAccountVerificationToken = (req: Request, res: Response) => {};
 
-const loginUser = (req: Request, res: Response) => {
+ loginUser = (req: Request, res: Response) => {
   //TODO: logic
   res.json({
     data: { accessToken: "", refreshToken: "" },
@@ -27,23 +27,27 @@ const loginUser = (req: Request, res: Response) => {
   });
 };
 
-const getLoggedInUserProfile = (req: Request, res: Response) => {
+ getLoggedInUserProfile = (req: Request, res: Response) => {
   res.json({
     data: "User Detail",
     message: "Login Success",
     meta: null,
   });
 };
+}
 
-authRouter.post("/register", registerUser);
+const authCtrl = new AuthController();
 
-authRouter.post("/account-verify", verifyAccountForRegistration);
 
-authRouter.post("/resend-activation-code", resendAccountVerificationToken);
+authRouter.post("/register", authCtrl.registerUser);
 
-authRouter.post("/login", loginUser);
+authRouter.post("/account-verify", authCtrl.verifyAccountForRegistration);
 
-authRouter.post("/me", getLoggedInUserProfile);
+authRouter.post("/resend-activation-code", authCtrl.resendAccountVerificationToken);
+
+authRouter.post("/login", authCtrl.loginUser);
+
+authRouter.post("/me", authCtrl.getLoggedInUserProfile);
 
 authRouter.get("/change-password", (req, res) => {});
 
