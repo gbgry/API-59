@@ -1,4 +1,4 @@
-
+import { Request, Response } from "express";
 
 class AuthController {
  registerUser = (req: Request, res: Response) => {
@@ -32,3 +32,6 @@ class AuthController {
   });
 };
 }
+
+
+export default AuthController
